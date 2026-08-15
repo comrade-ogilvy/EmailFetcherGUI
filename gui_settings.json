@@ -1,0 +1,10 @@
+{
+  "config": "D:/GitHub/EmailFetcherGUI/emailfetcher.cfg",
+  "state": "D:/GitHub/EmailFetcherGUI/emailfetcher_state.json",
+  "dry_run": false,
+  "seed": false,
+  "verbose": false,
+  "timeout": "60",
+  "auto": true,
+  "interval": "60"
+}

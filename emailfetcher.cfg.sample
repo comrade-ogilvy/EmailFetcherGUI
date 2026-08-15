@@ -1,0 +1,279 @@
+# emailfetcher.cfg  --  copy to emailfetcher.cfg and fill in.
+#
+# Replace every xxxxxx and "very-strong-password" with real values.
+# Comments: '#' at line start, or ';' inline after a value.
+# chmod 600 this file -- it holds plaintext app passwords.
+
+# Optional. Controls how source mailboxes map to Gmail labels.
+[options]
+# Parent label. Each account's mail is filed under "<label_parent>/<email>",
+# e.g. abc@mail.com -> EMAILFetcher/abc@mail.com (nested under "EMAILFetcher"
+# in Gmail). Set to an empty value for flat labels named after the source.
+label_parent          = EMAILFetcher
+# Create the (nested) label automatically if it doesn't exist yet. If false,
+# missing labels fall back to INBOX.
+create_missing_labels = true
+
+# Gmail destination account. IMAP must be enabled and you must use a Google
+# App Password (requires 2-Step Verification), not your normal password.
+[gmail]
+email        = xxxxxx@gmail.com
+login        = xxxxxx@gmail.com
+app_password = very-strong-password
+imap_url     = imap.gmail.com
+imap_port    = 993
+
+# --------------------------------------------------------------------------- #
+# Source mailboxes. One section each.
+#   [pop3:<name>]    dedup via UIDL; supports delete_after_fetch.
+#   [imap:<name>]    preferred: UID-cursor sync, constant-size state; supports
+#                    delete_imap_messages (delete READ mail from source, post-import).
+#   [mailtm:<name>]  disposable mailbox on https://mail.tm, pulled over its REST
+#                    API (the service offers no POP3/IMAP). Dedup by message id.
+#   [mailinator:<name>]  PUBLIC Mailinator inbox, discovered through its RSS
+#                    feed. No account, no token -- and no privacy.
+#   [yopmail:<name>]  yopmail.com mailbox via its per-mailbox RSS feed.
+#                    LINKS ONLY: the feed carries no message bodies.
+#
+# The Gmail label is taken from the *email* value (NOT the section name and NOT
+# the username). Per-account options and their defaults:
+#   enabled              = true    set false to skip this account entirely
+#   delete_after_fetch   = false   (POP3, mail.tm) delete once imported
+#   delete_imap_messages = false   (IMAP) delete READ mail from source, post-import
+#   mark_as_read         = false   import into Gmail already-read instead of unread
+# mail.tm only:
+#   api_url            = https://api.mail.tm
+#   auto_create        = false     recreate the mailbox if it has been purged
+#   mark_source_seen   = false     mark read in the mail.tm mailbox after import
+#   rate_delay         = 0.2       seconds between API calls
+# Mailinator (public) only:
+#   inbox              =           defaults to the local part of `email`
+#   rss_url            = https://www.mailinator.com/v4/public/rss.jsp
+# yopmail only:
+#   login              =           defaults to the local part of `email`
+#   feed_token         = ...       required; the h= value from that mailbox's
+#                                  own RSS URL (it is per-mailbox)
+# TLS keys (all protocols): tls_ca_file, tls_server_name, tls_fingerprint,
+# tls_verify -- see README "TLS certificate errors".
+# --------------------------------------------------------------------------- #
+
+######### POP3 mailboxes ################
+
+[pop3:xxxxxx@eclipso.eu]
+username           = xxxxxx@eclipso.eu
+email              = xxxxxx@eclipso.eu
+app_password       = very-strong-password
+pop3_url           = mail.eclipso.de
+pop3_port          = 995
+delete_after_fetch = true
+mark_as_read       = false
+
+[pop3:xxxxxx@i.ua]
+username           = xxxxxx@i.ua
+email              = xxxxxx@i.ua
+app_password       = very-strong-password
+pop3_url           = pop.i.ua
+pop3_port          = 995
+delete_after_fetch = true
+mark_as_read       = false
+
+######### IMAP mailboxes ################
+
+[imap:xxxxxx@gmail.com]
+username     = xxxxxx@gmail.com
+email        = xxxxxx@gmail.com
+app_password = very-strong-password
+imap_url     = imap.gmail.com
+imap_port    = 993
+mark_as_read = false
+
+[imap:xxxxxx@yahoo.com]
+username     = xxxxxx@yahoo.com
+email        = xxxxxx@yahoo.com
+app_password = very-strong-password
+imap_url     = imap.mail.yahoo.com
+imap_port    = 993
+mark_as_read = false
+
+[imap:xxxxxx@aol.com]
+username     = xxxxxx@aol.com
+email        = xxxxxx@aol.com
+app_password = very-strong-password
+imap_url     = imap.aol.com
+imap_port    = 993
+mark_as_read = false
+
+[imap:xxxxxx@disroot.org]
+username             = xxxxxx@disroot.org
+email                = xxxxxx@disroot.org
+app_password         = very-strong-password
+imap_url             = disroot.org
+imap_port            = 993
+mark_as_read         = false
+delete_imap_messages = false
+
+[imap:xxxxxx@safe-mail.net]
+username             = xxxxxx@safe-mail.net
+email                = xxxxxx@safe-mail.net
+app_password         = very-strong-password
+imap_url             = imap.safe-mail.net
+imap_port            = 993
+mark_as_read         = false
+delete_imap_messages = false
+# Temporarily switched off: kept in the file, but never fetched.
+enabled              = false
+
+[imap:xxxxxx@ukr.net]
+username             = xxxxxx@ukr.net
+email                = xxxxxx@ukr.net
+app_password         = very-strong-password
+imap_url             = imap.ukr.net
+imap_port            = 993
+mark_as_read         = true
+delete_imap_messages = true
+
+[imap:xxxxxx@yandex.com]
+username     = xxxxxx@yandex.com
+email        = xxxxxx@yandex.com
+app_password = very-strong-password
+imap_url     = imap.yandex.com
+imap_port    = 993
+mark_as_read = false
+
+[imap:xxxxxx@yandex.ru]
+username     = xxxxxx@yandex.ru
+email        = xxxxxx@yandex.ru
+app_password = very-strong-password
+imap_url     = imap.yandex.com
+imap_port    = 993
+mark_as_read = false
+
+[imap:xxxxxx@mail.ru]
+username     = xxxxxx@mail.ru
+email        = xxxxxx@mail.ru
+app_password = very-strong-password
+imap_url     = imap.mail.ru
+imap_port    = 993
+mark_as_read = false
+
+[imap:xxxxxx@vk.com]
+username             = xxxxxx@vk.com
+email                = xxxxxx@vk.com
+app_password         = very-strong-password
+imap_url             = imap.mail.ru
+imap_port            = 993
+mark_as_read         = false
+delete_imap_messages = true
+
+[imap:xxxxxx@rambler.ru]
+username             = xxxxxx@rambler.ru
+email                = xxxxxx@rambler.ru
+app_password         = very-strong-password
+imap_url             = imap.rambler.ru
+imap_port            = 993
+mark_as_read         = true
+delete_imap_messages = true
+
+[imap:xxxxxx@eno.one]
+username             = xxxxxx@eno.one
+email                = xxxxxx@eno.one
+app_password         = very-strong-password
+imap_url             = mail.eno.one
+imap_port            = 993
+mark_as_read         = false
+delete_imap_messages = true
+
+[imap:xxxxxx@currently.com]
+username             = xxxxxx@currently.com
+email                = xxxxxx@currently.com
+app_password         = very-strong-password
+imap_url             = imap.mail.att.net
+imap_port            = 993
+mark_as_read         = true
+delete_imap_messages = true
+
+# Self-hosted server presenting an expired / wrong-hostname certificate:
+# pin its exact cert. Refresh tls_fingerprint whenever that cert is renewed.
+# Get the value with:
+#   openssl s_client -connect imap.w10.host:993 </dev/null 2>/dev/null \
+#     | openssl x509 -noout -fingerprint -sha256
+[imap:xxxxxx@w10.site]
+username             = xxxxxx@w10.site
+email                = xxxxxx@w10.site
+app_password         = very-strong-password
+imap_url             = imap.w10.host
+tls_fingerprint      = EA:56:89:73:6D:98:EA:50:C8:49:76:A0:1C:68:87:9B:EF:E1:AD:D0:3A:EE:9D:FC:67:35:62:7E:8A:74:69:44
+imap_port            = 993
+mark_as_read         = true
+delete_imap_messages = true
+
+######### mail.tm disposable mailboxes ##################
+
+# mail.tm hands out throwaway addresses and exposes them only through
+# https://api.mail.tm -- no POP3, no IMAP -- so these sections are pulled over
+# HTTPS and appended to Gmail like any other source.
+#
+# Two things differ from a normal mailbox:
+#   * There is no password recovery and no "app password". The value below IS
+#     the account password; lose it and the mailbox is unreachable forever.
+#   * mail.tm retires domains and purges idle mailboxes. When that happens the
+#     login starts failing; auto_create = true recreates the address (empty) so
+#     new mail keeps flowing, at the cost of losing whatever was in it.
+#
+# Create a mailbox from the GUI ("Add mail.tm" -> "Create new mailbox..."), which
+# picks a currently-active domain for you and fills both fields in.
+[mailtm:xxxxxx@emalupe.com]
+email              = xxxxxx@emalupe.com
+app_password       = the-mailtm-account-password
+api_url            = https://api.mail.tm
+auto_create        = false
+mark_source_seen   = true
+delete_after_fetch = false
+mark_as_read       = false
+
+######### Mailinator public inboxes ##################
+
+# A public Mailinator inbox: anything sent to <name>@mailinator.com lands in it,
+# and it is found through the per-inbox RSS feed.
+#
+#   READ THIS FIRST: public inboxes have NO privacy and NO password. Anyone who
+#   guesses the name reads the same mail you are importing, and mail sent there
+#   is effectively published. Never point a password reset, an invoice or
+#   anything personal at one.
+#
+# The RSS feed carries only subjects and links, so each message body is fetched
+# from the same unauthenticated endpoint the Mailinator website uses. If that
+# fetch fails, the RSS entry alone is imported (subject, sender, date and a
+# link) rather than skipping the message -- those are marked with an
+# X-EmailFetcher-Rebuilt header.
+#
+# Mailinator expires public mail after a few hours, so run often enough to catch
+# it. There is nothing to delete: a public inbox cannot be modified.
+[mailinator:xxxxxx@mailinator.com]
+email        = xxxxxx@mailinator.com
+inbox        = xxxxxx
+rss_url      = https://www.mailinator.com/v4/public/rss.jsp
+mark_as_read = false
+
+######### yopmail (links only) ##################
+
+# yopmail publishes a per-mailbox RSS feed, and that feed is the only
+# programmatic interface the service offers. It carries the subject, the
+# sender's name and address, and the arrival time -- but NO MESSAGE BODY, and
+# no feed parameter adds one.
+#
+# So what lands in Gmail is a STUB per message: real From/Subject/Date headers,
+# so it sorts and threads correctly, and a body containing the link to read the
+# message on yopmail. Each one is marked X-Yopmail-Body: absent.
+#
+# The webmail UI that does show bodies is protected by tokens that rotate per
+# request and per session; this fetcher does not attempt to defeat that.
+#
+# feed_token is the h= value in that mailbox's RSS URL, e.g.
+#   https://yopmail.com/rss?login=test&h=eac04fe38c1141c987ca832fa6218254
+# It is PER MAILBOX -- another mailbox's token returns HTTP 400.
+[yopmail:test@yopmail.com]
+email        = test@yopmail.com
+login        = test
+feed_token   = eac04fe38c1141c987ca832fa6218254
+mark_as_read = false
